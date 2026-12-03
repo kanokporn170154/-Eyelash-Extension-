@@ -10,21 +10,23 @@
 <body>
 
 <header>
-    <div class="topbar">ยินดีต้อนรับสู่ Ying Eyelash Extension 💗</div>
+    <div class="topbar">
+        💗 Welcome to Ying Eyelash Extension 💗
+    </div>
 
     <nav class="navbar">
         <h1>Ying <span>Eyelash</span></h1>
 
         <div class="search">
             <input type="text" id="searchInput"
-                   placeholder="ค้นหาบริการต่อขนตา...">
+                placeholder="ค้นหาสินค้าหรือบริการ...">
             <button onclick="searchProducts()">ค้นหา</button>
         </div>
 
-        <div class="cart">
+        <button class="cart-button" onclick="openCart()">
             🛒 ตะกร้าของฉัน
             <span id="cartCount">0</span>
-        </div>
+        </button>
     </nav>
 
     <div class="menu">
@@ -36,98 +38,47 @@
     </div>
 </header>
 
+<!-- แบนเนอร์ -->
 <section class="hero" id="home">
     <div>
         <h2>Ying Eyelash Extension</h2>
         <h3>สวยครบ จบที่ดวงตา ✨</h3>
         <p>เติมเสน่ห์ให้ดวงตา สวยมั่นใจในทุกวัน</p>
-        <a href="#services" class="btn">เลือกบริการเลย</a>
+        <a href="#products" class="btn">เลือกซื้อสินค้า</a>
     </div>
 </section>
 
+<!-- หมวดหมู่ -->
 <section class="categories">
     <h2>หมวดหมู่บริการ</h2>
     <div class="category-list">
-        <a href="#services">🌸 ต่อขนตาธรรมชาติ</a>
-        <a href="#services">💖 ต่อขนตาวอลลุ่ม</a>
-        <a href="#services">✨ ต่อขนตาเส้นต่อเส้น</a>
-        <a href="#services">🎀 เติมขนตา</a>
-        <a href="#services">🪄 ถอดขนตา</a>
-        <a href="#products">🧴 อุปกรณ์ดูแลขนตา</a>
+        <button onclick="filterCategory('ทั้งหมด')">ทั้งหมด</button>
+        <button onclick="filterCategory('ต่อขนตา')">🌸 ต่อขนตา</button>
+        <button onclick="filterCategory('ดูแลขนตา')">🧴 ดูแลขนตา</button>
     </div>
 </section>
 
+<!-- โปรโมชั่น -->
 <section class="promotion" id="promotion">
     <h2>💗 SPECIAL PROMOTION 💗</h2>
     <p>ดูแลความสวยของดวงตา ในราคาสุดพิเศษ</p>
     <h3>สวยมั่นใจ ไปกับ Ying Eyelash</h3>
 </section>
 
-<section class="products" id="services">
-    <h2>บริการยอดนิยม</h2>
+<!-- รายการสินค้า -->
+<section class="products" id="products">
+    <h2>สินค้าและบริการของเรา</h2>
     <p>เลือกบริการที่เหมาะกับสไตล์ของคุณ</p>
 
     <div class="product-grid" id="productList">
-
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1583001809873-a128495da465?w=500"
-                 alt="ต่อขนตาธรรมชาติ">
-            <h3>ต่อขนตาแบบธรรมชาติ</h3>
-            <p>เพิ่มความหวาน ดูสวยละมุน</p>
-            <strong>ราคา 299 บาท</strong>
-            <button onclick="addToCart('ต่อขนตาธรรมชาติ')">เพิ่มลงตะกร้า</button>
-        </div>
-
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=500"
-                 alt="ต่อขนตาวอลลุ่ม">
-            <h3>ต่อขนตาแบบวอลลุ่ม</h3>
-            <p>เพิ่มความหนาและโดดเด่น</p>
-            <strong>ราคา 399 บาท</strong>
-            <button onclick="addToCart('ต่อขนตาวอลลุ่ม')">เพิ่มลงตะกร้า</button>
-        </div>
-
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500"
-                 alt="ต่อขนตาเส้นต่อเส้น">
-            <h3>ต่อขนตาแบบเส้นต่อเส้น</h3>
-            <p>เรียงเส้นสวย ดูเป็นธรรมชาติ</p>
-            <strong>ราคา 350 บาท</strong>
-            <button onclick="addToCart('ต่อขนตาเส้นต่อเส้น')">เพิ่มลงตะกร้า</button>
-        </div>
-
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=500"
-                 alt="บริการเติมขนตา">
-            <h3>บริการเติมขนตา</h3>
-            <p>เพิ่มความเต็มให้ขนตา</p>
-            <strong>ราคา 199 บาท</strong>
-            <button onclick="addToCart('บริการเติมขนตา')">เพิ่มลงตะกร้า</button>
-        </div>
-
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1631214540242-7b2c6e5a1f6d?w=500"
-                 alt="บริการถอดขนตา">
-            <h3>บริการถอดขนตา</h3>
-            <p>ถอดอย่างถูกวิธีโดยช่าง</p>
-            <strong>ราคา 100 บาท</strong>
-            <button onclick="addToCart('บริการถอดขนตา')">เพิ่มลงตะกร้า</button>
-        </div>
-
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?w=500"
-                 alt="อุปกรณ์ดูแลขนตา">
-            <h3>อุปกรณ์ดูแลขนตา</h3>
-            <p>ช่วยดูแลขนตาให้สะอาด</p>
-            <strong>ราคา 150 บาท</strong>
-            <button onclick="addToCart('อุปกรณ์ดูแลขนตา')">เพิ่มลงตะกร้า</button>
-        </div>
-
+        <!-- JavaScript จะแสดงสินค้าในส่วนนี้ -->
     </div>
 </section>
 
+<!-- เกี่ยวกับร้าน -->
 <section class="about" id="about">
     <h2>เกี่ยวกับ Ying Eyelash Extension</h2>
+
     <p>
         ร้านต่อขนตาที่พร้อมมอบความสวยงามให้ดวงตาของคุณ
         ด้วยบริการหลากหลายรูปแบบ ใช้วัสดุที่มีคุณภาพ
@@ -149,7 +100,33 @@
     <p>© 2026 Ying Eyelash Extension</p>
 </footer>
 
+<!-- หน้าต่างรายละเอียดสินค้า -->
+<div class="modal" id="detailModal">
+    <div class="modal-content">
+        <button class="close" onclick="closeDetail()">✕</button>
+        <div id="detailContent"></div>
+    </div>
+</div>
+
+<!-- หน้าต่างตะกร้าสินค้า -->
+<div class="modal" id="cartModal">
+    <div class="modal-content cart-content">
+        <button class="close" onclick="closeCart()">✕</button>
+
+        <h2>🛒 ตะกร้าสินค้าของฉัน</h2>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            <h3>ราคารวม: <span id="totalPrice">0</span> บาท</h3>
+            <button class="checkout" onclick="checkout()">
+                ยืนยันรายการสินค้า
+            </button>
+        </div>
+    </div>
+</div>
+
 <script src="script.js"></script>
+
 </body>
 </html>
-
